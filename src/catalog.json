@@ -1,0 +1,548 @@
+[
+  {
+    "name": "github",
+    "description": "GitHub 仓库和代码",
+    "level": "default",
+    "browser_login": false,
+    "actions": [
+      {
+        "name": "search",
+        "help": "Search repositories",
+        "params": [
+          {
+            "name": "query",
+            "help": "what to search for",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "help": "max results",
+            "required": false,
+            "type": "int",
+            "default": 5
+          }
+        ],
+        "backends": [
+          "gh",
+          "github-api"
+        ],
+        "public_web": []
+      },
+      {
+        "name": "read",
+        "help": "Read a repository (with README) or an issue / PR (with comments)",
+        "params": [
+          {
+            "name": "target",
+            "help": "owner/repo, or a repo / issue / PR link",
+            "required": true,
+            "type": "str",
+            "default": null
+          }
+        ],
+        "backends": [
+          "gh",
+          "github-api"
+        ],
+        "public_web": []
+      }
+    ]
+  },
+  {
+    "name": "twitter",
+    "description": "Twitter/X 推文",
+    "level": "experimental",
+    "browser_login": true,
+    "actions": [
+      {
+        "name": "search",
+        "help": "Search tweets",
+        "params": [
+          {
+            "name": "query",
+            "help": "what to search for",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "help": "max results",
+            "required": false,
+            "type": "int",
+            "default": 5
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": [
+          "x.com/",
+          "twitter.com/"
+        ]
+      },
+      {
+        "name": "profile",
+        "help": "A user's profile",
+        "params": [
+          {
+            "name": "username",
+            "help": "handle without @",
+            "required": true,
+            "type": "str",
+            "default": null
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": []
+      },
+      {
+        "name": "tweets",
+        "help": "A user's recent tweets",
+        "params": [
+          {
+            "name": "username",
+            "help": "handle without @",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "help": "max tweets",
+            "required": false,
+            "type": "int",
+            "default": 5
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": []
+      },
+      {
+        "name": "thread",
+        "help": "A tweet with its replies",
+        "params": [
+          {
+            "name": "target",
+            "help": "tweet id or link",
+            "required": true,
+            "type": "str",
+            "default": null
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": []
+      }
+    ]
+  },
+  {
+    "name": "youtube",
+    "description": "YouTube 视频和字幕",
+    "level": "default",
+    "browser_login": false,
+    "actions": [
+      {
+        "name": "read",
+        "help": "Video title, channel, date and description",
+        "params": [
+          {
+            "name": "target",
+            "help": "video link or id",
+            "required": true,
+            "type": "str",
+            "default": null
+          }
+        ],
+        "backends": [
+          "yt-dlp"
+        ],
+        "public_web": []
+      },
+      {
+        "name": "search",
+        "help": "Search videos",
+        "params": [
+          {
+            "name": "query",
+            "help": "what to search for",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "help": "max results",
+            "required": false,
+            "type": "int",
+            "default": 5
+          }
+        ],
+        "backends": [
+          "yt-dlp"
+        ],
+        "public_web": []
+      },
+      {
+        "name": "subtitle",
+        "help": "Full subtitle text of a video (manual or auto captions)",
+        "params": [
+          {
+            "name": "target",
+            "help": "video link or id",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "lang",
+            "help": "preferred languages, comma separated",
+            "required": false,
+            "type": "str",
+            "default": "zh-Hans,zh,en,en-orig"
+          }
+        ],
+        "backends": [
+          "yt-dlp"
+        ],
+        "public_web": []
+      },
+      {
+        "name": "transcribe",
+        "help": "Speech-to-text of a video's audio (uses Groq/OpenAI Whisper quota)",
+        "params": [
+          {
+            "name": "target",
+            "help": "video link or id",
+            "required": true,
+            "type": "str",
+            "default": null
+          }
+        ],
+        "backends": [
+          "whisper"
+        ],
+        "public_web": []
+      }
+    ]
+  },
+  {
+    "name": "reddit",
+    "description": "Reddit 帖子和评论",
+    "level": "optional",
+    "browser_login": true,
+    "actions": [
+      {
+        "name": "search",
+        "help": "Search public posts first; --backend opencli uses site search",
+        "params": [
+          {
+            "name": "query",
+            "help": "what to search for",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "help": "max results",
+            "required": false,
+            "type": "int",
+            "default": 5
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": [
+          "reddit.com/r/"
+        ]
+      },
+      {
+        "name": "read",
+        "help": "Read public page text first; --backend opencli requests the post and top comments",
+        "params": [
+          {
+            "name": "target",
+            "help": "post link or id",
+            "required": true,
+            "type": "str",
+            "default": null
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": [
+          "reddit.com/r/",
+          "redd.it/"
+        ]
+      },
+      {
+        "name": "subreddit",
+        "help": "Latest posts in a subreddit",
+        "params": [
+          {
+            "name": "name",
+            "help": "subreddit name without r/, e.g. python",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "help": "max posts",
+            "required": false,
+            "type": "int",
+            "default": 5
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": []
+      }
+    ]
+  },
+  {
+    "name": "facebook",
+    "description": "Facebook 帖子、主页和群组",
+    "level": "experimental",
+    "browser_login": true,
+    "actions": [
+      {
+        "name": "search",
+        "help": "Search Facebook",
+        "params": [
+          {
+            "name": "query",
+            "help": "what to search for",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "help": "max results",
+            "required": false,
+            "type": "int",
+            "default": 5
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": [
+          "facebook.com/"
+        ]
+      },
+      {
+        "name": "profile",
+        "help": "A user's or page's profile",
+        "params": [
+          {
+            "name": "username",
+            "help": "username or page name",
+            "required": true,
+            "type": "str",
+            "default": null
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": []
+      }
+    ]
+  },
+  {
+    "name": "instagram",
+    "description": "Instagram 用户、主页和指定用户帖子",
+    "level": "experimental",
+    "browser_login": true,
+    "actions": [
+      {
+        "name": "search",
+        "help": "Search users (not posts)",
+        "params": [
+          {
+            "name": "query",
+            "help": "what to search for",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "help": "max results",
+            "required": false,
+            "type": "int",
+            "default": 5
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": []
+      },
+      {
+        "name": "profile",
+        "help": "A user's profile",
+        "params": [
+          {
+            "name": "username",
+            "help": "Instagram username",
+            "required": true,
+            "type": "str",
+            "default": null
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": []
+      },
+      {
+        "name": "posts",
+        "help": "A user's recent posts",
+        "params": [
+          {
+            "name": "username",
+            "help": "Instagram username",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "help": "max posts",
+            "required": false,
+            "type": "int",
+            "default": 6
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": []
+      }
+    ]
+  },
+  {
+    "name": "linkedin",
+    "description": "LinkedIn 职位搜索与详情",
+    "level": "optional",
+    "browser_login": true,
+    "actions": [
+      {
+        "name": "jobs",
+        "help": "Search LinkedIn jobs",
+        "params": [
+          {
+            "name": "query",
+            "help": "job keywords",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "location",
+            "help": "city or country",
+            "required": false,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "help": "max results",
+            "required": false,
+            "type": "int",
+            "default": 5
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": [
+          "linkedin.com/jobs/view/"
+        ]
+      },
+      {
+        "name": "read",
+        "help": "Read a LinkedIn job description",
+        "params": [
+          {
+            "name": "target",
+            "help": "full job URL",
+            "required": true,
+            "type": "str",
+            "default": null
+          }
+        ],
+        "backends": [
+          "opencli"
+        ],
+        "public_web": [
+          "linkedin.com/jobs/view/"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "web",
+    "description": "网页搜索与阅读（Agent 自带工具不可用时的保底）",
+    "level": "default",
+    "browser_login": false,
+    "actions": [
+      {
+        "name": "search",
+        "help": "Search the web (Exa semantic search)",
+        "params": [
+          {
+            "name": "query",
+            "help": "what to search for",
+            "required": true,
+            "type": "str",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "help": "max results",
+            "required": false,
+            "type": "int",
+            "default": 5
+          }
+        ],
+        "backends": [
+          "exa"
+        ],
+        "public_web": []
+      },
+      {
+        "name": "read",
+        "help": "Read a web page as clean text",
+        "params": [
+          {
+            "name": "target",
+            "help": "page URL",
+            "required": true,
+            "type": "str",
+            "default": null
+          }
+        ],
+        "backends": [
+          "jina",
+          "exa"
+        ],
+        "public_web": []
+      }
+    ]
+  }
+]
